@@ -1,0 +1,3 @@
+repository "2D RPG Project/2D RPG Project@2475970804556@cloud"
+  path "/"
+    smartbranch "/main/Feature Branch"
