@@ -4,6 +4,9 @@
 # License: CC0-1.0
 #
 # This template is maintained from the github/gitignore repository
+
+# Ignore the nested Unity project created outside the main repository
+Untitled/
 # and distributed under Creative Commons Zero v1.0 Universal license.
 
 # This .gitignore file should be placed at the root of your Unity project directory
