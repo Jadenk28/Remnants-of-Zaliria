@@ -3,12 +3,14 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
-[RequireComponent(typeof(Rigidbody2D), typeof(PlayerInput))]
+[RequireComponent(typeof(Rigidbody2D), typeof(PlayerInput), typeof(TouchingDirections))]
 public class PlayerController : MonoBehaviour
 {
     [Header("Movement")]
     public float walkSpeed = 5f;
     public float runSpeed = 8f;
+    public float airWalkSpeed = 10f;
+    public float jumpImpulse = 10f;
 
     [Header("Stamina")]
     public float maxStamina = 100f;
@@ -20,11 +22,11 @@ public class PlayerController : MonoBehaviour
     private bool runHeld;
     private bool sprintExhausted;
 
-    Vector2 moveInput;
-    Rigidbody2D rb;
-    Animator animator;
-    InputAction runAction;
-    string currentAnimation;
+    private Vector2 moveInput;
+    private Rigidbody2D rb;
+    private Animator animator;
+    private TouchingDirections touchingDirections;
+    private InputAction runAction;
 
     public bool _isFacingRight = true;
 
@@ -46,24 +48,15 @@ public class PlayerController : MonoBehaviour
 
     [SerializeField] private bool _isMoving = false;
 
-    public float currentMoveSpeed
-    {
-        get
-        {
-            if (!isMoving)
-                return 0f;
-
-            return isRunning ? runSpeed : walkSpeed;
-        }
-    }
-
     public bool isMoving
     {
         get { return _isMoving; }
         private set
         {
             _isMoving = value;
-            UpdateAnimation();
+
+            if (animator != null)
+                animator.SetBool(AnimationStrings.isMoving, value);
         }
     }
 
@@ -75,7 +68,23 @@ public class PlayerController : MonoBehaviour
         private set
         {
             _isRunning = value;
-            UpdateAnimation();
+
+            if (animator != null)
+                animator.SetBool(AnimationStrings.isRunning, value);
+        }
+    }
+
+    public float currentMoveSpeed
+    {
+        get
+        {
+            if (!isMoving || touchingDirections.IsOnWall)
+                return 0f;
+
+            if (!touchingDirections.IsGrounded)
+                return airWalkSpeed;
+
+            return isRunning ? runSpeed : walkSpeed;
         }
     }
 
@@ -83,10 +92,11 @@ public class PlayerController : MonoBehaviour
     {
         rb = GetComponent<Rigidbody2D>();
         animator = GetComponent<Animator>();
+        touchingDirections = GetComponent<TouchingDirections>();
+
         runAction = GetComponent<PlayerInput>().actions["Run"];
 
         currentStamina = maxStamina;
-        UpdateAnimation();
     }
 
     private void Start()
@@ -120,7 +130,9 @@ public class PlayerController : MonoBehaviour
 
     private void Update()
     {
-        bool wantsToSprint = runHeld && isMoving;
+        bool wantsToSprint =
+            runHeld && isMoving && touchingDirections.IsGrounded
+            && !touchingDirections.IsOnWall;
 
         if (wantsToSprint && !sprintExhausted)
         {
@@ -137,21 +149,15 @@ public class PlayerController : MonoBehaviour
             currentStamina += staminaRegenRate * Time.deltaTime;
         }
 
-        currentStamina = Mathf.Clamp(
-            currentStamina, 0f, maxStamina
-        );
+        currentStamina = Mathf.Clamp(currentStamina, 0f, maxStamina);
 
         if (sprintExhausted && currentStamina >= maxStamina)
-        {
             sprintExhausted = false;
-        }
 
         isRunning = wantsToSprint && !sprintExhausted;
 
         if (staminaSlider != null)
-        {
             staminaSlider.value = currentStamina;
-        }
     }
 
     private void FixedUpdate()
@@ -160,6 +166,9 @@ public class PlayerController : MonoBehaviour
             moveInput.x * currentMoveSpeed,
             rb.linearVelocity.y
         );
+
+        if (animator != null)
+            animator.SetFloat(AnimationStrings.yVelocity, rb.linearVelocity.y);
     }
 
     public void OnMove(InputAction.CallbackContext context)
@@ -172,35 +181,27 @@ public class PlayerController : MonoBehaviour
     private void SetFacingDirection(Vector2 input)
     {
         if (input.x > 0 && !isFacingRight)
-        {
             isFacingRight = true;
-        }
         else if (input.x < 0 && isFacingRight)
-        {
             isFacingRight = false;
-        }
     }
 
-    private void OnRun(InputAction.CallbackContext context)
+    public void OnRun(InputAction.CallbackContext context)
     {
         runHeld = context.ReadValueAsButton();
     }
 
-    private void UpdateAnimation()
+    public void OnJump(InputAction.CallbackContext context)
     {
-        if (animator == null)
-            return;
-
-        string animation = !isMoving
-            ? "Player_idle"
-            : isRunning
-                ? "Player_run"
-                : "player_walk";
-
-        if (currentAnimation != animation)
+        if (context.started && touchingDirections.IsGrounded)
         {
-            animator.Play(animation);
-            currentAnimation = animation;
+            if (animator != null)
+                animator.SetTrigger(AnimationStrings.jump);
+
+            rb.linearVelocity = new Vector2(
+                rb.linearVelocity.x,
+                jumpImpulse
+            );
         }
     }
 }
