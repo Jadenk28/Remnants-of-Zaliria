@@ -1,18 +1,25 @@
+using System.Runtime.CompilerServices;
+using UnityEditor.Rendering.LookDev;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-[RequireComponent(typeof(Rigidbody2D), typeof(PlayerInput))]
+[RequireComponent(typeof(Rigidbody2D), typeof(PlayerInput), typeof(TouchingDirections))]
 public class PlayerController : MonoBehaviour
 {
     public float walkSpeed = 5f;
     public float runSpeed = 8f;
+    public float airWalkSpeed = 10f;
     Vector2 moveInput;
     Rigidbody2D rb;
     Animator animator;
     InputAction runAction;
-    string currentAnimation;
+    [SerializeField] public float jumpImpulse =  10f;
+    TouchingDirections touchingDirections;
 
+  
+    
     public bool _isFacingRight = true;
+    //Determines if player faces right
     public bool isFacingRight
     {
         get { return _isFacingRight; }
@@ -29,72 +36,84 @@ public class PlayerController : MonoBehaviour
         }
     }
 
+
+
     [SerializeField] private bool _isMoving = false;
-    public float currentMoveSpeed
-    {
-        get
-        {
-            if (!isMoving)
-            {
-                return 0f;
-            }
-
-            return isRunning ? runSpeed : walkSpeed;
-        }
-    }
-
-    public bool isMoving
+     public bool isMoving
     {
         get { return _isMoving; }
         private set
         {
             _isMoving = value;
-            UpdateAnimation();
+            animator.SetBool(AnimationStrings.isMoving, value);
         }
     }
+
+    public float currentMoveSpeed
+    {
+        get
+        {
+            if (isMoving && !touchingDirections.IsOnWall)
+            {
+                if (touchingDirections.IsGrounded)
+                {
+                    if (isRunning)
+                    {
+                         return runSpeed;
+                    }
+                    else
+                    {
+                         return walkSpeed;
+                    }
+                   
+                }else
+                {
+                    return airWalkSpeed;
+                }
+            }
+            else
+            {
+                //idle speed is 0
+                return 0;
+            }
+           
+        }
+    }
+
+   
 
     [SerializeField] private bool _isRunning = false;
     public bool isRunning
     {
-        get { return _isRunning; }
-        private set
+        get 
+        { 
+            return _isRunning; 
+        }
+        set
         {
             _isRunning = value;
-            UpdateAnimation();
+            animator.SetBool(AnimationStrings.isRunning, value);
         }
     }
+
+
 
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
         animator = GetComponent<Animator>();
         runAction = GetComponent<PlayerInput>().actions["Run"];
-        UpdateAnimation();
+        touchingDirections = GetComponent<TouchingDirections>();
     }
 
-    private void OnEnable()
-    {
-        if (runAction != null)
-        {
-            runAction.started += OnRun;
-            runAction.performed += OnRun;
-            runAction.canceled += OnRun;
-        }
-    }
 
-    private void OnDisable()
-    {
-        if (runAction != null)
-        {
-            runAction.started -= OnRun;
-            runAction.performed -= OnRun;
-            runAction.canceled -= OnRun;
-        }
-    }
 
     private void FixedUpdate()
     {
-        rb.linearVelocity = new Vector2(moveInput.x * currentMoveSpeed * Time.fixedDeltaTime, rb.linearVelocity.y);
+        rb.linearVelocity = new Vector2(moveInput.x * currentMoveSpeed, rb.linearVelocity.y);
+        
+        //Switches player between falling and rising
+        animator.SetFloat(AnimationStrings.yVelocity, rb.linearVelocity.y);
     }
 
     public void OnMove(InputAction.CallbackContext context)
@@ -103,7 +122,7 @@ public class PlayerController : MonoBehaviour
         isMoving = moveInput != Vector2.zero;
         SetFacingDirection(moveInput);
     }
-
+    //Changes direction on player on input
     private void SetFacingDirection(Vector2 input)
     {
         if (input.x > 0 && !isFacingRight)
@@ -116,23 +135,28 @@ public class PlayerController : MonoBehaviour
         }
     }
 
-    private void OnRun(InputAction.CallbackContext context)
+    public void OnRun(InputAction.CallbackContext context)
     {
-        isRunning = context.started || context.performed;
+       if(context.started)
+        {
+            isRunning = true;
+
+        }else if(context.canceled)
+        isRunning = false;
     }
 
-    private void UpdateAnimation()
+    public void OnJump(InputAction.CallbackContext context)
     {
-        if (animator == null)
+        //TODO Check if alive as well
+        if (context.started && touchingDirections.IsGrounded) 
         {
-            return;
+            animator.SetTrigger(AnimationStrings.jump);
+            rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpImpulse);
         }
-
-        string animation = !isMoving ? "Player_idle" : isRunning ? "Player_run" : "player_walk";
-        if (currentAnimation != animation)
+        else
         {
-            animator.Play(animation);
-            currentAnimation = animation;
+            
         }
     }
-}
+    }
+    
