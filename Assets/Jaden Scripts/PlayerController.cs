@@ -1,28 +1,38 @@
-using System.Net.Http.Headers;
-using System.Runtime.CompilerServices;
-using UnityEditor.Rendering.LookDev;
+
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 [RequireComponent(typeof(Rigidbody2D), typeof(PlayerInput), typeof(TouchingDirections))]
 public class PlayerController : MonoBehaviour
 {
+    [Header("Movement")]
     public float walkSpeed = 5f;
     public float runSpeed = 8f;
     public float airWalkSpeed = 10f;
-    Vector2 moveInput;
-    Rigidbody2D rb;
-    Animator animator;
-    InputAction runAction;
-    [SerializeField] public float jumpImpulse =  10f;
-    TouchingDirections touchingDirections;
+    public float jumpImpulse = 10f;
+
+    [Header("Stamina")]
+    public float maxStamina = 100f;
+    public float staminaDrainRate = 20f;
+    public float staminaRegenRate = 15f;
+    public Slider staminaSlider;
+
+    private float currentStamina;
+    private bool runHeld;
+    private bool sprintExhausted;
+
+    private Vector2 moveInput;
+    private Rigidbody2D rb;
+    private Animator animator;
+    private TouchingDirections touchingDirections;
+    private InputAction runAction;
+
     private bool _attackRequested;
     private bool _attackAnimationStarted;
 
-  
-    
     public bool _isFacingRight = true;
-    //Determines if player faces right
+
     public bool isFacingRight
     {
         get { return _isFacingRight; }
@@ -39,16 +49,40 @@ public class PlayerController : MonoBehaviour
         }
     }
 
-
-
     [SerializeField] private bool _isMoving = false;
-     public bool isMoving
+
+    public bool isMoving
     {
         get { return _isMoving; }
         private set
         {
             _isMoving = value;
-            animator.SetBool(AnimationStrings.isMoving, value);
+
+            if (animator != null)
+                animator.SetBool(AnimationStrings.isMoving, value);
+        }
+    }
+
+    [SerializeField] private bool _isRunning = false;
+
+    public bool isRunning
+    {
+        get { return _isRunning; }
+        private set
+        {
+            _isRunning = value;
+
+            if (animator != null)
+                animator.SetBool(AnimationStrings.isRunning, value);
+        }
+    }
+
+    public bool canMove
+    {
+        get
+        {
+            return animator != null &&
+                   animator.GetBool(AnimationStrings.canMove);
         }
     }
 
@@ -56,86 +90,72 @@ public class PlayerController : MonoBehaviour
     {
         get
         {
-            if (canMove)
-            {
-                if (isMoving && !touchingDirections.IsOnWall)
-            {
-                if (touchingDirections.IsGrounded)
-                {
-                    if (isRunning)
-                    {
-                         return runSpeed;
-                    }
-                    else
-                    {
-                         return walkSpeed;
-                    }
-                   
-                }else
-                {
-                    return airWalkSpeed;
-                }
-            }
-            else
-            {
-                //idle speed is 0
-                return 0;
-            }
-            }
-            else
-            {
-                //MovementLocked
-                return 0;
-            }
-            
-           
+            if (!canMove || !isMoving || touchingDirections.IsOnWall)
+                return 0f;
+
+            if (!touchingDirections.IsGrounded)
+                return airWalkSpeed;
+
+            return isRunning ? runSpeed : walkSpeed;
         }
     }
-
-   
-
-    public bool canMove
-    {
-        get
-        {
-            return animator.GetBool(AnimationStrings.canMove);
-        } 
-    }
-
-    [SerializeField] private bool _isRunning = false;
-    
-    
-    public bool isRunning
-    {
-        get 
-        { 
-            return _isRunning; 
-        }
-        set
-        {
-            _isRunning = value;
-            animator.SetBool(AnimationStrings.isRunning, value);
-        }
-    }
-
-
 
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
         animator = GetComponent<Animator>();
-        runAction = GetComponent<PlayerInput>().actions["Run"];
         touchingDirections = GetComponent<TouchingDirections>();
-        animator.ResetTrigger(AnimationStrings.attackTrigger);
-        animator.SetBool(AnimationStrings.canMove, true);
+
+        runAction = GetComponent<PlayerInput>().actions["Run"];
+
+        currentStamina = maxStamina;
+
+        if (animator != null)
+        {
+            animator.ResetTrigger(AnimationStrings.attackTrigger);
+            animator.SetBool(AnimationStrings.canMove, true);
+        }
+    }
+
+    private void Start()
+    {
+        if (staminaSlider != null)
+        {
+            staminaSlider.maxValue = maxStamina;
+            staminaSlider.value = currentStamina;
+        }
+    }
+
+    private void OnEnable()
+    {
+        if (runAction != null)
+        {
+            runAction.started += OnRun;
+            runAction.performed += OnRun;
+            runAction.canceled += OnRun;
+        }
+    }
+
+    private void OnDisable()
+    {
+        if (runAction != null)
+        {
+            runAction.started -= OnRun;
+            runAction.performed -= OnRun;
+            runAction.canceled -= OnRun;
+        }
     }
 
     private void Update()
     {
-        if (_attackRequested)
+        // Teammate's attack animation logic
+        if (_attackRequested && animator != null)
         {
-            bool attackIsPlaying = animator.GetCurrentAnimatorStateInfo(0).IsName("PlayerAttack_1")
-                || (animator.IsInTransition(0) && animator.GetNextAnimatorStateInfo(0).IsName("PlayerAttack_1"));
+            bool attackIsPlaying =
+                animator.GetCurrentAnimatorStateInfo(0).IsName("PlayerAttack_1") ||
+                (animator.IsInTransition(0) &&
+                 animator.GetNextAnimatorStateInfo(0).IsName("PlayerAttack_1"));
+
             if (attackIsPlaying)
                 _attackAnimationStarted = true;
             else if (_attackAnimationStarted)
@@ -145,16 +165,50 @@ public class PlayerController : MonoBehaviour
             }
         }
 
-        animator.SetBool(AnimationStrings.canMove, !_attackRequested);
-    }
+        if (animator != null)
+            animator.SetBool(AnimationStrings.canMove, !_attackRequested);
 
+        // Your stamina system
+        bool wantsToSprint =
+            runHeld && isMoving && canMove &&
+            touchingDirections.IsGrounded &&
+            !touchingDirections.IsOnWall;
+
+        if (wantsToSprint && !sprintExhausted)
+        {
+            currentStamina -= staminaDrainRate * Time.deltaTime;
+
+            if (currentStamina <= 0f)
+            {
+                currentStamina = 0f;
+                sprintExhausted = true;
+            }
+        }
+        else
+        {
+            currentStamina += staminaRegenRate * Time.deltaTime;
+        }
+
+        currentStamina = Mathf.Clamp(currentStamina, 0f, maxStamina);
+
+        if (sprintExhausted && currentStamina >= maxStamina)
+            sprintExhausted = false;
+
+        isRunning = wantsToSprint && !sprintExhausted;
+
+        if (staminaSlider != null)
+            staminaSlider.value = currentStamina;
+    }
 
     private void FixedUpdate()
     {
-        rb.linearVelocity = new Vector2(moveInput.x * currentMoveSpeed, rb.linearVelocity.y);
-        
-        //Switches player between falling and rising
-        animator.SetFloat(AnimationStrings.yVelocity, rb.linearVelocity.y);
+        rb.linearVelocity = new Vector2(
+            moveInput.x * currentMoveSpeed,
+            rb.linearVelocity.y
+        );
+
+        if (animator != null)
+            animator.SetFloat(AnimationStrings.yVelocity, rb.linearVelocity.y);
     }
 
     public void OnMove(InputAction.CallbackContext context)
@@ -163,49 +217,43 @@ public class PlayerController : MonoBehaviour
         isMoving = moveInput != Vector2.zero;
         SetFacingDirection(moveInput);
     }
-    //Changes direction on player on input
+
     private void SetFacingDirection(Vector2 input)
     {
         if (input.x > 0 && !isFacingRight)
-        {
             isFacingRight = true;
-        }
         else if (input.x < 0 && isFacingRight)
-        {
             isFacingRight = false;
-        }
     }
 
     public void OnRun(InputAction.CallbackContext context)
     {
-       if(context.started)
-        {
-            isRunning = true;
-
-        }else if(context.canceled)
-        isRunning = false;
+        runHeld = context.ReadValueAsButton();
     }
 
     public void OnJump(InputAction.CallbackContext context)
     {
-        //TODO Check if alive as well
-        if (context.started && touchingDirections.IsGrounded && canMove) 
+        if (context.started && touchingDirections.IsGrounded && canMove)
         {
-            animator.SetTrigger(AnimationStrings.jumpTrigger);
-            rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpImpulse);
+            if (animator != null)
+                animator.SetTrigger(AnimationStrings.jumpTrigger);
+
+            rb.linearVelocity = new Vector2(
+                rb.linearVelocity.x,
+                jumpImpulse
+            );
         }
     }
 
-    //Press J to attack
     public void OnAttack(InputAction.CallbackContext context)
     {
         if (context.started && touchingDirections.IsGrounded && canMove)
         {
             _attackRequested = true;
             _attackAnimationStarted = false;
+
             animator.SetBool(AnimationStrings.canMove, false);
             animator.SetTrigger(AnimationStrings.attackTrigger);
         }
     }
-    }
-    
+}
