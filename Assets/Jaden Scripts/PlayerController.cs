@@ -1,3 +1,4 @@
+using System.Net.Http.Headers;
 using System.Runtime.CompilerServices;
 using UnityEditor.Rendering.LookDev;
 using UnityEngine;
@@ -15,6 +16,8 @@ public class PlayerController : MonoBehaviour
     InputAction runAction;
     [SerializeField] public float jumpImpulse =  10f;
     TouchingDirections touchingDirections;
+    private bool _attackRequested;
+    private bool _attackAnimationStarted;
 
   
     
@@ -53,7 +56,9 @@ public class PlayerController : MonoBehaviour
     {
         get
         {
-            if (isMoving && !touchingDirections.IsOnWall)
+            if (canMove)
+            {
+                if (isMoving && !touchingDirections.IsOnWall)
             {
                 if (touchingDirections.IsGrounded)
                 {
@@ -76,13 +81,30 @@ public class PlayerController : MonoBehaviour
                 //idle speed is 0
                 return 0;
             }
+            }
+            else
+            {
+                //MovementLocked
+                return 0;
+            }
+            
            
         }
     }
 
    
 
+    public bool canMove
+    {
+        get
+        {
+            return animator.GetBool(AnimationStrings.canMove);
+        } 
+    }
+
     [SerializeField] private bool _isRunning = false;
+    
+    
     public bool isRunning
     {
         get 
@@ -104,8 +126,27 @@ public class PlayerController : MonoBehaviour
         animator = GetComponent<Animator>();
         runAction = GetComponent<PlayerInput>().actions["Run"];
         touchingDirections = GetComponent<TouchingDirections>();
+        animator.ResetTrigger(AnimationStrings.attackTrigger);
+        animator.SetBool(AnimationStrings.canMove, true);
     }
 
+    private void Update()
+    {
+        if (_attackRequested)
+        {
+            bool attackIsPlaying = animator.GetCurrentAnimatorStateInfo(0).IsName("PlayerAttack_1")
+                || (animator.IsInTransition(0) && animator.GetNextAnimatorStateInfo(0).IsName("PlayerAttack_1"));
+            if (attackIsPlaying)
+                _attackAnimationStarted = true;
+            else if (_attackAnimationStarted)
+            {
+                _attackRequested = false;
+                _attackAnimationStarted = false;
+            }
+        }
+
+        animator.SetBool(AnimationStrings.canMove, !_attackRequested);
+    }
 
 
     private void FixedUpdate()
@@ -148,14 +189,22 @@ public class PlayerController : MonoBehaviour
     public void OnJump(InputAction.CallbackContext context)
     {
         //TODO Check if alive as well
-        if (context.started && touchingDirections.IsGrounded) 
+        if (context.started && touchingDirections.IsGrounded && canMove) 
         {
-            animator.SetTrigger(AnimationStrings.jump);
+            animator.SetTrigger(AnimationStrings.jumpTrigger);
             rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpImpulse);
         }
-        else
+    }
+
+    //Press J to attack
+    public void OnAttack(InputAction.CallbackContext context)
+    {
+        if (context.started && touchingDirections.IsGrounded && canMove)
         {
-            
+            _attackRequested = true;
+            _attackAnimationStarted = false;
+            animator.SetBool(AnimationStrings.canMove, false);
+            animator.SetTrigger(AnimationStrings.attackTrigger);
         }
     }
     }

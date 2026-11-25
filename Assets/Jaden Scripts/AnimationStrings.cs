@@ -7,7 +7,9 @@ internal class AnimationStrings
     internal static string isRunning = "isRunning";
     internal static string isGrounded = "isGrounded";
     internal static string yVelocity  = "yVelocity";
-    internal static string jump = "Jump";
+    internal static string jumpTrigger = "Jump";
     internal static string isOnWall = "isOnWall";
     internal static string isOnCeil = "isOnCeiling";
+    internal static string attackTrigger = "attack";
+    internal static string canMove = "canMove";
 }
