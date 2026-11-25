@@ -26,10 +26,10 @@ public class PlayerHealth : MonoBehaviour
         if (isDead || Keyboard.current == null)
             return;
 
-        if (Keyboard.current.hKey.wasPressedThisFrame)
+        if (Keyboard.current.bKey.wasPressedThisFrame)
             TakeDamage(20);
 
-        if (Keyboard.current.jKey.wasPressedThisFrame)
+        if (Keyboard.current.nKey.wasPressedThisFrame)
             Heal(20);
     }
 
