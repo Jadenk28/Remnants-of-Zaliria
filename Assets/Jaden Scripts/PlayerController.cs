@@ -28,6 +28,9 @@ public class PlayerController : MonoBehaviour
     private TouchingDirections touchingDirections;
     private InputAction runAction;
 
+    private bool _attackRequested;
+    private bool _attackAnimationStarted;
+
     public bool _isFacingRight = true;
 
     public bool isFacingRight
@@ -74,11 +77,20 @@ public class PlayerController : MonoBehaviour
         }
     }
 
+    public bool canMove
+    {
+        get
+        {
+            return animator != null &&
+                   animator.GetBool(AnimationStrings.canMove);
+        }
+    }
+
     public float currentMoveSpeed
     {
         get
         {
-            if (!isMoving || touchingDirections.IsOnWall)
+            if (!canMove || !isMoving || touchingDirections.IsOnWall)
                 return 0f;
 
             if (!touchingDirections.IsGrounded)
@@ -97,6 +109,12 @@ public class PlayerController : MonoBehaviour
         runAction = GetComponent<PlayerInput>().actions["Run"];
 
         currentStamina = maxStamina;
+
+        if (animator != null)
+        {
+            animator.ResetTrigger(AnimationStrings.attackTrigger);
+            animator.SetBool(AnimationStrings.canMove, true);
+        }
     }
 
     private void Start()
@@ -130,9 +148,31 @@ public class PlayerController : MonoBehaviour
 
     private void Update()
     {
+        // Teammate's attack animation logic
+        if (_attackRequested && animator != null)
+        {
+            bool attackIsPlaying =
+                animator.GetCurrentAnimatorStateInfo(0).IsName("PlayerAttack_1") ||
+                (animator.IsInTransition(0) &&
+                 animator.GetNextAnimatorStateInfo(0).IsName("PlayerAttack_1"));
+
+            if (attackIsPlaying)
+                _attackAnimationStarted = true;
+            else if (_attackAnimationStarted)
+            {
+                _attackRequested = false;
+                _attackAnimationStarted = false;
+            }
+        }
+
+        if (animator != null)
+            animator.SetBool(AnimationStrings.canMove, !_attackRequested);
+
+        // Your stamina system
         bool wantsToSprint =
-            runHeld && isMoving && touchingDirections.IsGrounded
-            && !touchingDirections.IsOnWall;
+            runHeld && isMoving && canMove &&
+            touchingDirections.IsGrounded &&
+            !touchingDirections.IsOnWall;
 
         if (wantsToSprint && !sprintExhausted)
         {
@@ -193,15 +233,27 @@ public class PlayerController : MonoBehaviour
 
     public void OnJump(InputAction.CallbackContext context)
     {
-        if (context.started && touchingDirections.IsGrounded)
+        if (context.started && touchingDirections.IsGrounded && canMove)
         {
             if (animator != null)
-                animator.SetTrigger(AnimationStrings.jump);
+                animator.SetTrigger(AnimationStrings.jumpTrigger);
 
             rb.linearVelocity = new Vector2(
                 rb.linearVelocity.x,
                 jumpImpulse
             );
+        }
+    }
+
+    public void OnAttack(InputAction.CallbackContext context)
+    {
+        if (context.started && touchingDirections.IsGrounded && canMove)
+        {
+            _attackRequested = true;
+            _attackAnimationStarted = false;
+
+            animator.SetBool(AnimationStrings.canMove, false);
+            animator.SetTrigger(AnimationStrings.attackTrigger);
         }
     }
 }
