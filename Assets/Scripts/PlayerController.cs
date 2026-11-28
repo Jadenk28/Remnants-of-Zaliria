@@ -3,6 +3,8 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Tilemaps;
 
+namespace Remnants.Zaliria
+{
 public class PlayerController : MonoBehaviour
 {
     public float walkSpeed = 5f;
@@ -136,4 +138,5 @@ public class PlayerController : MonoBehaviour
             IsRunning = false;
         }
     }
+}
 }
