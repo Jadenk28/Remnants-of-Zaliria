@@ -67,6 +67,23 @@
         "*.sln": "*.csproj",
         "*.slnx": "*.csproj"
     },
+<<<<<<< Updated upstream
+<<<<<<< Updated upstream
+
     "dotnet.defaultSolution": "2D-RPG-Project.slnx",
+
+    "dotnet.defaultSolution": "Remnants-of-Zaliria.slnx",
+
+
+    "dotnet.defaultSolution": "Remnants-of-Zaliria.slnx",
+
+    "dotnet.defaultSolution": "Remnants-of-Zaliria.slnx",
+
+=======
+    "dotnet.defaultSolution": "Remnants-of-Zaliria.slnx",
+>>>>>>> Stashed changes
+=======
+    "dotnet.defaultSolution": "Remnants-of-Zaliria.slnx",
+>>>>>>> Stashed changes
     "dotnet.enableWorkspaceBasedDevelopment": false
 }
