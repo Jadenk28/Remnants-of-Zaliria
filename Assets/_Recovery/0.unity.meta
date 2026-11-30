@@ -1,5 +1,13 @@
 fileFormatVersion: 2
+<<<<<<< HEAD
 guid: 834ad4217df762946902bc1cd5d5cc01
+=======
+<<<<<<< HEAD
+guid: 08f994b45f6504cf1818a1d26eac308b
+=======
+guid: 834ad4217df762946902bc1cd5d5cc01
+>>>>>>> 3f1b1c4 (basic player movement and gravity *functional)
+>>>>>>> rescue-work
 DefaultImporter:
   externalObjects: {}
   userData: 

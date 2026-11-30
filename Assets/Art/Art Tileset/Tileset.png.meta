@@ -1938,6 +1938,11 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+>>>>>>> rescue-work
     - serializedVersion: 2
       name: Tileset_1
       rect:
@@ -5546,11 +5551,47 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+<<<<<<< HEAD
+=======
+>>>>>>> 6fadf2d (death animation, enemy animation, detection zone)
+>>>>>>> rescue-work
     outline: []
     customData: 
     physicsShape: []
     bones: []
+<<<<<<< HEAD
+<<<<<<< HEAD
+<<<<<<< HEAD
+    spriteID: 0bbbc8c267feb40f6a32fe42dd36e3a3
+=======
+    spriteID: 5e97eb03825dee720800000000000000
+>>>>>>> 0964f60 ( Please enter the commit message for your changes. Lines starting)
+=======
+<<<<<<< Updated upstream
+<<<<<<< Updated upstream
+<<<<<<< Updated upstream
+<<<<<<< Updated upstream
+<<<<<<< Updated upstream
+    spriteID: 5e97eb03825dee720800000000000000
+=======
+    spriteID: 0bbbc8c267feb40f6a32fe42dd36e3a3
+>>>>>>> Stashed changes
+=======
+    spriteID: 0bbbc8c267feb40f6a32fe42dd36e3a3
+>>>>>>> Stashed changes
+=======
+    spriteID: 0bbbc8c267feb40f6a32fe42dd36e3a3
+>>>>>>> Stashed changes
+=======
+    spriteID: 0bbbc8c267feb40f6a32fe42dd36e3a3
+>>>>>>> Stashed changes
+=======
+    spriteID: 0bbbc8c267feb40f6a32fe42dd36e3a3
+>>>>>>> Stashed changes
+>>>>>>> 6fadf2d (death animation, enemy animation, detection zone)
+=======
     spriteID: 
+>>>>>>> aef7aa5 (fixed push issue to allow scene to update properly)
     internalID: 0
     vertices: []
     indices: 
@@ -5558,6 +5599,182 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
+<<<<<<< HEAD
+      entries:
+<<<<<<< HEAD
+<<<<<<< HEAD
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":16.0,"y":16.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      Tileset_0: 5441223297315994465
+      Tileset_1: 1986313110
+      Tileset_10: 615529757
+      Tileset_11: -501099705
+      Tileset_12: -1078780252
+      Tileset_13: -235098371
+      Tileset_14: 662775067
+      Tileset_15: -326816955
+      Tileset_16: -1149035104
+      Tileset_17: 660596975
+      Tileset_18: -1492488638
+      Tileset_19: -364266480
+      Tileset_2: 1287023997
+      Tileset_20: -484396751
+      Tileset_21: -303155557
+      Tileset_22: -739242275
+      Tileset_23: 423854459
+      Tileset_24: 1453857035
+      Tileset_25: 443050974
+      Tileset_26: -1295447330
+      Tileset_27: -1239027564
+      Tileset_28: -718684153
+      Tileset_29: 2036353080
+      Tileset_3: 679459242
+      Tileset_30: -200640336
+      Tileset_31: -59521788
+      Tileset_32: -1991544865
+      Tileset_33: -1476908268
+      Tileset_34: 1253990862
+      Tileset_35: 745052893
+      Tileset_36: -1193011709
+      Tileset_37: -2087872008
+      Tileset_38: 351145227
+      Tileset_39: 977281688
+      Tileset_4: -45183384
+      Tileset_40: -378718292
+      Tileset_41: -844276306
+      Tileset_5: 1126808331
+      Tileset_6: 94878344
+      Tileset_7: -431409254
+      Tileset_8: 1855296616
+      Tileset_9: 1889134435
+=======
+=======
+<<<<<<< Updated upstream
+<<<<<<< Updated upstream
+<<<<<<< Updated upstream
+<<<<<<< Updated upstream
+<<<<<<< Updated upstream
+>>>>>>> 6fadf2d (death animation, enemy animation, detection zone)
+      - key: SpriteEditor.SliceOnImport
+        value: False
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":16.0,"y":16.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      Tileset_0: -1956192288
+      Tileset_1: -1324387055
+      Tileset_10: -1571457759
+      Tileset_11: -1261805862
+      Tileset_12: -452742646
+      Tileset_13: 909385088
+      Tileset_14: 896204540
+      Tileset_15: -431417276
+      Tileset_16: 1121193606
+      Tileset_17: -27289831
+      Tileset_18: -2065940525
+      Tileset_19: -1836853167
+      Tileset_2: 1212942978
+      Tileset_20: 181047451
+      Tileset_21: -844084867
+      Tileset_22: -1802222826
+      Tileset_23: -1419847311
+      Tileset_24: -1814362615
+      Tileset_25: -59353764
+      Tileset_26: 954785514
+      Tileset_27: -256061801
+      Tileset_28: -830983745
+      Tileset_29: 772628158
+      Tileset_3: -1414325338
+      Tileset_30: 1997228198
+      Tileset_31: -1752312328
+      Tileset_32: -1465512687
+      Tileset_33: 1794586312
+      Tileset_34: 912603975
+      Tileset_35: -1608565193
+      Tileset_36: 474539616
+      Tileset_37: -138222640
+      Tileset_38: -1640802765
+      Tileset_39: 194887202
+      Tileset_4: 2060616102
+      Tileset_40: -1327895549
+      Tileset_41: -2103506548
+      Tileset_5: -1086752716
+      Tileset_6: 927038180
+      Tileset_7: -1550275816
+      Tileset_8: 1451547305
+      Tileset_9: 1466763368
+<<<<<<< HEAD
+>>>>>>> 0964f60 ( Please enter the commit message for your changes. Lines starting)
+=======
+=======
+=======
+>>>>>>> Stashed changes
+=======
+>>>>>>> Stashed changes
+=======
+>>>>>>> Stashed changes
+=======
+>>>>>>> Stashed changes
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":16.0,"y":16.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      Tileset_0: 5441223297315994465
+      Tileset_1: 1986313110
+      Tileset_10: 615529757
+      Tileset_11: -501099705
+      Tileset_12: -1078780252
+      Tileset_13: -235098371
+      Tileset_14: 662775067
+      Tileset_15: -326816955
+      Tileset_16: -1149035104
+      Tileset_17: 660596975
+      Tileset_18: -1492488638
+      Tileset_19: -364266480
+      Tileset_2: 1287023997
+      Tileset_20: -484396751
+      Tileset_21: -303155557
+      Tileset_22: -739242275
+      Tileset_23: 423854459
+      Tileset_24: 1453857035
+      Tileset_25: 443050974
+      Tileset_26: -1295447330
+      Tileset_27: -1239027564
+      Tileset_28: -718684153
+      Tileset_29: 2036353080
+      Tileset_3: 679459242
+      Tileset_30: -200640336
+      Tileset_31: -59521788
+      Tileset_32: -1991544865
+      Tileset_33: -1476908268
+      Tileset_34: 1253990862
+      Tileset_35: 745052893
+      Tileset_36: -1193011709
+      Tileset_37: -2087872008
+      Tileset_38: 351145227
+      Tileset_39: 977281688
+      Tileset_4: -45183384
+      Tileset_40: -378718292
+      Tileset_41: -844276306
+      Tileset_5: 1126808331
+      Tileset_6: 94878344
+      Tileset_7: -431409254
+      Tileset_8: 1855296616
+      Tileset_9: 1889134435
+<<<<<<< Updated upstream
+<<<<<<< Updated upstream
+<<<<<<< Updated upstream
+<<<<<<< Updated upstream
+>>>>>>> Stashed changes
+=======
+>>>>>>> Stashed changes
+=======
+>>>>>>> Stashed changes
+=======
+>>>>>>> Stashed changes
+=======
+>>>>>>> Stashed changes
+>>>>>>> 6fadf2d (death animation, enemy animation, detection zone)
+=======
       entries: []
     nameFileIdTable:
       Tileset_0: 5441223297315994465
@@ -5602,6 +5819,10 @@ TextureImporter:
       Tileset_7: -8480404140891905064
       Tileset_8: -72156938504300551
       Tileset_9: 7769453424612927293
+<<<<<<< HEAD
+=======
+>>>>>>> aef7aa5 (fixed push issue to allow scene to update properly)
+>>>>>>> rescue-work
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

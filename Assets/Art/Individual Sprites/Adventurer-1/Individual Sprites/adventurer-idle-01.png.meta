@@ -75,7 +75,15 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
+<<<<<<< HEAD
     textureCompression: 0
+=======
+<<<<<<< HEAD
+    textureCompression: 1
+=======
+    textureCompression: 0
+>>>>>>> 6fadf2d (death animation, enemy animation, detection zone)
+>>>>>>> rescue-work
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0

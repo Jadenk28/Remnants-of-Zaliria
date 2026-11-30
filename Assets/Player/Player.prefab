@@ -13,11 +13,21 @@ GameObject:
   - component: {fileID: 5688976679653252691}
   - component: {fileID: 7269108431471509440}
   - component: {fileID: 7212780471931561799}
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+  m_Layer: 0
+=======
+>>>>>>> rescue-work
   - component: {fileID: 1467963946646185575}
   - component: {fileID: 6340224476195032099}
   - component: {fileID: 7514797778384860623}
   - component: {fileID: 527853589277471262}
   m_Layer: 7
+<<<<<<< HEAD
+=======
+>>>>>>> 6fadf2d (death animation, enemy animation, detection zone)
+>>>>>>> rescue-work
   m_Name: Player
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -124,7 +134,15 @@ Rigidbody2D:
   m_Interpolate: 0
   m_SleepingMode: 1
   m_CollisionDetection: 0
+<<<<<<< HEAD
   m_Constraints: 4
+=======
+<<<<<<< HEAD
+  m_Constraints: 0
+=======
+  m_Constraints: 4
+>>>>>>> 6fadf2d (death animation, enemy animation, detection zone)
+>>>>>>> rescue-work
 --- !u!114 &7269108431471509440
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -137,8 +155,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 62899f850307741f2a39c98a8b639597, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.InputSystem::UnityEngine.InputSystem.PlayerInput
+<<<<<<< HEAD
   m_Actions: {fileID: -944628639613478452, guid: 7f04e8591f2c842b587cc28e259a3c0c, type: 3}
   m_NotificationBehavior: 2
+=======
+<<<<<<< HEAD
+  m_Actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
+  m_NotificationBehavior: 0
+=======
+  m_Actions: {fileID: -944628639613478452, guid: 7f04e8591f2c842b587cc28e259a3c0c, type: 3}
+  m_NotificationBehavior: 2
+>>>>>>> 6fadf2d (death animation, enemy animation, detection zone)
+>>>>>>> rescue-work
   m_UIInputModule: {fileID: 0}
   m_DeviceLostEvent:
     m_PersistentCalls:
@@ -149,6 +177,12 @@ MonoBehaviour:
   m_ControlsChangedEvent:
     m_PersistentCalls:
       m_Calls: []
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+  m_ActionEvents: []
+=======
+>>>>>>> rescue-work
   m_ActionEvents:
   - m_PersistentCalls:
       m_Calls:
@@ -258,6 +292,10 @@ MonoBehaviour:
         m_CallState: 2
     m_ActionId: f71e51b0-496c-4dc6-8e32-73272cc261b9
     m_ActionName: 'Player/Jump[/Keyboard/space]'
+<<<<<<< HEAD
+=======
+>>>>>>> 6fadf2d (death animation, enemy animation, detection zone)
+>>>>>>> rescue-work
   m_NeverAutoSwitchControlSchemes: 0
   m_DefaultControlScheme: 
   m_DefaultActionMap: Player
@@ -285,6 +323,11 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+>>>>>>> rescue-work
 --- !u!114 &1467963946646185575
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -385,3 +428,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7060334b0c99b9c4e9c6dba20a120859, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+<<<<<<< HEAD
+=======
+>>>>>>> 6fadf2d (death animation, enemy animation, detection zone)
+>>>>>>> rescue-work
